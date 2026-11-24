@@ -1,20 +1,20 @@
-# On-Road Real-Time Animal Detection & Alert System
+# On-Road Real-Time Animal Detection and Alert System
 
-> Top 100 — 12th National Technology Parade, Jordan
-> Graduation Project · Jordan University of Science and Technology · 2024–2025
+> Top 100 at the 12th National Technology Parade, Jordan
+> Graduation project at Jordan University of Science and Technology, 2024 to 2025
 
 ## Overview
 
-A real-time edge-to-cloud road safety system that detects animals on roads and alerts drivers — including nearby vehicles within a 1 km radius — using collaborative cloud networking and edge AI.
+A real-time edge-to-cloud road safety system that detects animals on roads and alerts drivers, including nearby vehicles within a 1 km radius, using collaborative cloud networking and edge AI.
 
 ## Performance
 
 | Metric | Value |
 |---|---|
 | Model | YOLOv5s custom fine-tuned |
-| Dataset | 10,108 images — Dog, Horse, Cow, Sheep |
+| Dataset | 10,108 images of dogs, horses, cows and sheep |
 | mAP@0.5 | 83% |
-| Inference Speed | ~340 ms per frame (about 3 FPS) on Raspberry Pi 5, video test |
+| Inference Speed | About 340 ms per frame (about 3 FPS) on Raspberry Pi 5, video test |
 | End-to-End Latency | Under 1.2 seconds (design target) |
 | Alert Broadcast Radius | 1 km via GPS and Haversine formula |
 | Hardware Cost | About $350 per unit |
@@ -32,7 +32,7 @@ A real-time edge-to-cloud road safety system that detects animals on roads and a
 
 1. Noir camera captures road footage on Raspberry Pi 5
 2. YOLOv5 model detects animals at about 340 ms per frame
-3. On detection — audio alert plays immediately for the driver, and the detection is logged locally
+3. On detection, an audio alert plays immediately for the driver, and the detection is logged locally
 4. GPS coordinates retrieved from SIM7600 LTE module
 5. Detection data published over MQTT with TLS encryption to AWS IoT Core
 6. AWS Lambda stores each device location in DynamoDB and applies the Haversine formula to find all vehicles within 1 km
@@ -40,7 +40,7 @@ A real-time edge-to-cloud road safety system that detects animals on roads and a
 
 ```mermaid
 flowchart LR
-  A[Noir camera<br>Raspberry Pi 5] --> B[YOLOv5s<br>~340 ms per frame]
+  A[Noir camera<br>Raspberry Pi 5] --> B[YOLOv5s<br>about 340 ms per frame]
   B -->|animal detected| C[Audio alert<br>for driver]
   B --> D[GPS fix<br>SIM7600 LTE]
   D -->|MQTT over TLS| E[AWS IoT Core]
@@ -115,12 +115,12 @@ python -m pytest tests
 - **Four classes only:** the model knows dogs, horses, cows and sheep. Other animals are not detected.
 - **Prototype, not a product:** the results above come from the graduation project evaluation, not from long-term road trials. Field testing across day, night and weather is the next step.
 - **Connectivity:** alerts rely on the 4G LTE link, so coverage gaps on rural roads would delay warnings.
-- **Speed:** about 2-3 FPS on the Pi 5 is fine for slow road scenes but below video frame rates. Inference takes over 97% of the time per frame.
+- **Speed:** about 2 to 3 FPS on the Pi 5 is fine for slow road scenes but below video frame rates. Inference takes over 97% of the time per frame.
 - **Integration test status:** `edge/main.py` was checked with unit tests and a simulated camera, GPS and AWS; it has not yet been re-run on the physical Pi since being combined.
 
 ## Team
 
-- Shehab Shibli
+- Shehab Shibli, team leader
 - Osama Mohammad Al-Tawra
 - Mohammed Yahia
 - Naseem Atieh
@@ -129,7 +129,7 @@ python -m pytest tests
 
 ## Recognition
 
-- Top 100 — 12th National Technology Parade, Jordan
+- Top 100 at the 12th National Technology Parade, Jordan
 - Grade B+ on both Graduation Project phases
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
