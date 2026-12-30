@@ -120,7 +120,7 @@ python -m pytest tests
 
 ## Team
 
-- Shehab Shibli, team leader
+- Shehab Shibli, team leader. Set up Linux on the Raspberry Pi 5 and wrote the MQTT and AWS IoT code that sends the alerts
 - Osama Mohammad Al-Tawra
 - Mohammed Yahia
 - Naseem Atieh
